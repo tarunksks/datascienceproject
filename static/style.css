@@ -1,0 +1,167 @@
+/* --------------------------------
+   Global Page Styling
+--------------------------------- */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+}
+
+.app-wrapper {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 50%, #22d3ee 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 10s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* --------------------------------
+   Card Styling
+--------------------------------- */
+.prediction-card {
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.prediction-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.22) !important;
+}
+
+.card-header-custom {
+    padding: 2rem 1.5rem;
+    background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    color: #ffffff;
+}
+
+.app-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.app-subtitle {
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+.card-body-custom {
+    padding: 1.5rem 1.5rem 2rem;
+}
+
+/* --------------------------------
+   Form Inputs
+--------------------------------- */
+.form-label {
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.form-control,
+.form-select {
+    border-radius: 12px;
+    border: 1px solid #d1d5db;
+    transition: all 0.25s ease;
+    min-height: 45px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.2);
+}
+
+/* --------------------------------
+   Predict Button
+--------------------------------- */
+.predict-btn {
+    border: none;
+    border-radius: 999px;
+    font-weight: 600;
+    color: #ffffff;
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+}
+
+.predict-btn:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 14px 24px rgba(37, 99, 235, 0.4);
+    background: linear-gradient(135deg, #0ea5e9, #1d4ed8);
+}
+
+.predict-btn:active {
+    transform: translateY(0) scale(0.99);
+}
+
+/* --------------------------------
+   Result Box
+--------------------------------- */
+.result-box {
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+    background: linear-gradient(135deg, #ecfeff, #dbeafe);
+    border-left: 5px solid #1d4ed8;
+    box-shadow: 0 8px 18px rgba(30, 64, 175, 0.12);
+    animation: fadeInUp 0.45s ease;
+}
+
+.result-text {
+    font-size: 1.1rem;
+    color: #0f172a;
+    font-weight: 500;
+}
+
+.grade-value {
+    color: #1d4ed8;
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --------------------------------
+   Mobile Responsive
+--------------------------------- */
+@media (max-width: 768px) {
+    .app-title {
+        font-size: 1.45rem;
+    }
+
+    .card-header-custom {
+        padding: 1.5rem 1rem;
+    }
+
+    .card-body-custom {
+        padding: 1.2rem 1rem 1.6rem;
+    }
+
+    .result-text {
+        font-size: 1rem;
+    }
+}
